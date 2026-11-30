@@ -16,17 +16,18 @@ import type { Project } from "../types";
 const { t, list } = useText();
 const router = useRouter();
 
-const GITHUB = "https://github.com/RazorTheFolf";
+const GITHUB = "https://github.com/raoul-iftode";
 const LINKEDIN = "https://www.linkedin.com/in/raoul-iftode/";
 const EMAIL = "raoul.iftode.pro@gmail.com";
 
 const projects: Project[] = [
   {
-    key: "linx",
-    name: "linx",
+    key: "vpf",
+    name: "vpf (Virtual Photo Frame)",
     status: "wip",
     tags: ["C++", "SDL3", "IoT", "Home Assistant"],
     year: 2026,
+    url: "https://github.com/raoul-iftode/vpf",
   },
   {
     key: "site",
@@ -44,12 +45,19 @@ const projects: Project[] = [
     year: 2026,
   },
   {
+    key: "kitchy",
+    name: "Kitchy",
+    status: "archived",
+    tags: ["React", "Front-end", "Vite", "React-Router"],
+    year: 2026,
+    url: "https://github.com/raoul-iftode/kitchy",
+  },
+  {
     key: "quark",
     name: "quark",
     status: "archived",
     tags: ["Golang", "REST/API", "SwaggerUI"],
     year: 2025,
-    url: "https://github.com/RazorTheFolf/quark",
   },
 ];
 
