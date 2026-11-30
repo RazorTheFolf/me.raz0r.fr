@@ -32,7 +32,7 @@ const fr: typeof en = {
     projects: {
       cmd: "ls projets/",
       badge: "sélection",
-      entries: "4 projets",
+      entries: "5 projets",
       open: "[ ouvrir ]",
       unavailable: "[ indisponible ]",
       status: { live: "en ligne", wip: "en cours", archived: "archivé" },
