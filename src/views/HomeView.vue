@@ -19,6 +19,8 @@ const router = useRouter();
 const GITHUB = "https://github.com/RazorTheFolf";
 const LINKEDIN = "https://www.linkedin.com/in/raoul-iftode/";
 const EMAIL = "raoul.iftode.pro@gmail.com";
+const RESUME =
+  "https://testipformation-my.sharepoint.com/:b:/g/personal/r_iftode_ecole-ipssi_net/IQCeA-IUpVeAQZzxxWHHTYTtAcSSuBz-PxPg09xCI7-cK1w?e=cylL6d";
 
 const projects: Project[] = [
   {
@@ -188,7 +190,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
                 height="164"
                 class="avatar"
               />
-              <BaseButton :to="https://testipformation-my.sharepoint.com/:b:/g/personal/r_iftode_ecole-ipssi_net/IQCeA-IUpVeAQZzxxWHHTYTtAcSSuBz-PxPg09xCI7-cK1w?e=cylL6d" style="height: fit-content">{{
+              <BaseButton :href="RESUME" style="height: fit-content">{{
                 t("home.about.download")
               }}</BaseButton>
             </div>
