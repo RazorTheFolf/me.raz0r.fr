@@ -38,11 +38,12 @@ const fr: typeof en = {
       status: { live: "en ligne", wip: "en cours", archived: "archivé" },
       items: {
         site: "Ce site. Un portfolio à l'âme de terminal, construit sur des polices variables animées et une grammaire CLI.",
-        linx: "Un cadre photo numérique sur Raspberry Pi. Il récupère les photos depuis Immich et se pilote depuis Home Assistant.",
+        vpf: "Un cadre photo numérique sur Raspberry Pi. Il récupère les photos depuis Immich et se pilote depuis Home Assistant.",
         gatekeeper:
           "Une solution zero trust conçue pour une entreprise pendant mon stage. Elle garde tous les comptes root sous clé, et un membre n'accède à l'un d'eux qu'après un vote de l'équipe.",
         quark:
           "Un petit template d'API en Go, avec une documentation Swagger générée automatiquement.",
+        kitchy: "Une vitrine en ligne d'électroménager de cuisine, en anglais et en français. Elle présente un produit phare en page d'accueil, une page à propos et un formulaire de contact."
       },
     },
     about: {
