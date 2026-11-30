@@ -30,7 +30,7 @@ export default {
     projects: {
       cmd: "ls projects/",
       badge: "selected work",
-      entries: "4 entries",
+      entries: "5 entries",
       open: "[ open ]",
       unavailable: "[ unavailable ]",
       status: { live: "live", wip: "wip", archived: "archived" },
