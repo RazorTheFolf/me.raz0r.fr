@@ -36,11 +36,12 @@ export default {
       status: { live: "live", wip: "wip", archived: "archived" },
       items: {
         site: "This site. A terminal-souled portfolio built on variable-font motion and a CLI grammar.",
-        linx: "A digital photo frame on a Raspberry Pi. It pulls photos from Immich and is controlled from Home Assistant.",
+        vpf: "A digital photo frame on a Raspberry Pi. It pulls photos from Immich and is controlled from Home Assistant.",
         gatekeeper:
           "A zero-trust vault built for a company during my internship. It keeps every root account locked away, and a member only gets access to one after a team vote.",
         quark:
           "A small Go API template, with Swagger docs generated automatically.",
+        kitchy: "A storefront for kitchen appliances, in English and French. It has a featured product on the home page, an about page and a contact form.",
       },
     },
     about: {
