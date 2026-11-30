@@ -23,7 +23,7 @@ const EMAIL = "raoul.iftode.pro@gmail.com";
 const projects: Project[] = [
   {
     key: "vpf",
-    name: "vpf (Virtual Photo Frame)",
+    name: "vpf",
     status: "wip",
     tags: ["C++", "SDL3", "IoT", "Home Assistant"],
     year: 2026,
