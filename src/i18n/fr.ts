@@ -43,7 +43,7 @@ const fr: typeof en = {
           "Une solution zero trust conçue pour une entreprise pendant mon stage. Elle garde tous les comptes root sous clé, et un membre n'accède à l'un d'eux qu'après un vote de l'équipe.",
         quark:
           "Un petit template d'API en Go, avec une documentation Swagger générée automatiquement.",
-        kitchy: "Une vitrine en ligne d'électroménager de cuisine, en anglais et en français. Elle présente un produit phare en page d'accueil, une page à propos et un formulaire de contact."
+        kitchy: "Une vitrine en ligne d'électroménager de cuisine, en anglais et en français. Elle présente un produit phare en page d'accueil, une page à propos et un formulaire de contact.",
       },
     },
     about: {
