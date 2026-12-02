@@ -23,7 +23,7 @@ export function setLocale(lang: Locale) {
 
 // t() for strings, list() for message arrays
 export function useText() {
-  const { t, tm, rt } = useI18n()
+  const { t, te, tm, rt } = useI18n()
   const list = (key: string): string[] => (tm(key) as unknown[]).map((m) => rt(m as Parameters<typeof rt>[0]))
-  return { t, list }
+  return { t, te, list }
 }

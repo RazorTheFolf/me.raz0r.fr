@@ -70,7 +70,7 @@ const fr: typeof en = {
         "Diplôme national bac+2 en développement logiciel, à l'IPSSI Paris.",
       watchLabel: "veille/",
       watchTitle: "Ce que je suis",
-      topics: ["façons de coder", "IoT", "applis natives"],
+      topics: ["Unity", "CoreCLR", "DOTS"],
     },
     skills: {
       cmd: "cat competences.json",
@@ -100,7 +100,7 @@ const fr: typeof en = {
   parcours: {
     prompt: "cd ~/parcours",
     headline: ["Où j'ai appris,", "et ce que", "j'apprends", "encore."],
-    sub: "Mes études, et la veille technologique que je tiens chaque jour pour rester affûté entre deux projets.",
+    sub: "Mes études, et ma veille technologique sur le fonctionnement de Unity.",
     ctaEdu: "[ formation ↓ ]",
     ctaWatch: "[ veille ↓ ]",
     edu: {
@@ -138,61 +138,50 @@ const fr: typeof en = {
     },
     watch: {
       cmd: "ls veille/",
-      meta: "3 sujets · chaque jour",
+      meta: "Unity · chaque semaine",
       intro:
-        "Comment je reste à jour : une courte lecture chaque matin, filtrée sur les trois sujets que je suis vraiment, avec une note sur ce que chaque nouveauté change pour mon travail.",
+        "Ma veille porte sur un sujet qui m'intéresse vraiment : le fonctionnement interne de Unity. Je ne me contente pas de lire les nouveautés : je cherche à comprendre comment ça marche, puis je l'essaie moi-même.",
       sources: "sources/",
-      dailydev:
-        "Un fil d'actualités pour développeurs que je parcours chaque matin.",
-      tldr: "Une newsletter quotidienne : les liens importants du jour en cinq minutes.",
-      method: "méthode/",
-      steps: [
-        "lire — daily.dev + TLDR, ~15 min",
-        "filtrer — ne garder que mes trois sujets",
-        "noter — une ligne : ce que ça change pour moi",
-        "tester — essayer la meilleure idée sur un projet perso",
-      ],
+      srcUnity: "Les annonces et articles techniques du blog Unity : nouvelles versions, passage à CoreCLR / .NET moderne, DOTS, rendu URP et HDRP.",
+      srcFireship: "Des vidéos de quelques minutes qui résument l'actualité du code : nouvelles versions, outils et tendances.",
+      srcCnx: "L'actualité de l'embarqué au quotidien : nouvelles cartes (Raspberry Pi, ESP32), modules et objets connectés.",
+      loop: "boucle principale (simplifiée)",
       follow: "ce que je suis",
       take: "ce que j'en retiens",
       topics: {
-        coding: {
-          file: "facons-de-coder.md",
-          title: "Façons de coder",
+        unity: {
+          file: "unity.md",
+          diagram: `Awake → OnEnable → Start        (une seule fois)
+          │
+          ▼
+  ┌──▶ FixedUpdate  ×0..n         physique, pas fixe de 0,02 s
+  │       │
+  │       ▼
+  │    Update                     entrées + logique de jeu
+  │       │
+  │       ▼
+  │    coroutines · animations
+  │       │
+  │       ▼
+  │    LateUpdate                 caméra, suivi
+  │       │
+  │       ▼
+  │    rendu de l'image           URP / HDRP
+  │       │
+  └───────┘   une image ≈ 16 ms (60 fps)`,
+          title: "Unity et son fonctionnement",
           summary:
-            "La manière d'écrire du code change vite : assistants IA dans l'éditeur, typage plus strict, changements plus petits et faciles à relire.",
+            "Ce qui se passe sous le capot d'Unity : la boucle de jeu et l'ordre d'exécution des scripts, la façon dont le code C# est compilé et exécuté (Mono, IL2CPP, et bientôt CoreCLR), la gestion de la mémoire, le multithreading avec DOTS, et les pipelines de rendu.",
           follow: [
-            "clean code et refactoring",
-            "TypeScript strict",
-            "développement assisté par IA",
-            "pratiques de code review",
+            "boucle de jeu et cycle de vie (Awake, Start, Update, FixedUpdate, LateUpdate)",
+            "exécution du C# : Mono, IL2CPP et le passage à CoreCLR (.NET moderne)",
+            "mémoire et garbage collector : éviter les allocations par image",
+            "DOTS : ECS, Job System et compilateur Burst",
+            "rendu : Scriptable Render Pipeline, URP et HDRP",
+            "profilage : Profiler, Frame Debugger et budget de ~16 ms par image",
+            "nouveautés de Unity 6 et feuille de route du moteur",
           ],
-          take: "Les outils changent, les bases restent. Des noms clairs, de petites fonctions et des tests : c'est ce qui rend le code écrit par une IA digne de confiance.",
-        },
-        iot: {
-          file: "iot.md",
-          title: "IoT et objets connectés",
-          summary:
-            "Des appareils qui mesurent et agissent sur le monde physique, et les hubs et protocoles qui les relient au reste du logiciel.",
-          follow: [
-            "Home Assistant et domotique",
-            "MQTT et Matter",
-            "microcontrôleurs (ESP32)",
-            "sécurité de l'IoT",
-          ],
-          take: "Un appareil doit continuer de fonctionner quand le réseau tombe. Je pense d'abord aux pannes et au hors-ligne, ensuite aux fonctionnalités.",
-        },
-        native: {
-          file: "applis-natives.md",
-          title: "Applications système et clients lourds",
-          summary:
-            "Des logiciels natifs qui tournent au plus près de l'OS : bibliothèques C++ comme SDL3 et Qt, alternatives multiplateformes plus légères comme Tauri, et ce qu'il faut pour les rendre rapides.",
-          follow: [
-            "C++ moderne",
-            "SDL3 et Qt",
-            "Tauri et Rust",
-            "profilage mémoire et performance",
-          ],
-          take: "Quand on maîtrise tout le processus, mémoire, threads et temps de démarrage deviennent notre affaire. Un budget d'environ 16 ms par image garde n'importe quelle interface honnête.",
+          take: "Comprendre l'ordre d'exécution, la mémoire et le budget d'environ 16 ms par image, c'est ce qui sépare un jeu fluide d'un jeu qui saccade. Le passage à CoreCLR va changer la façon dont le C# tourne dans Unity : je le suis de près.",
         },
       },
     },

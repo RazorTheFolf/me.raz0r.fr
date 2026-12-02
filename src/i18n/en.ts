@@ -68,7 +68,7 @@ export default {
         "Two-year national diploma in software development, at IPSSI Paris.",
       watchLabel: "tech-watch/",
       watchTitle: "What I follow",
-      topics: ["ways of coding", "IoT", "native apps"],
+      topics: ["Unity", "CoreCLR", "DOTS"],
     },
     skills: {
       cmd: "cat skills.json",
@@ -98,7 +98,7 @@ export default {
   parcours: {
     prompt: "cd ~/background",
     headline: ["Where I learned,", "and what", "I keep", "learning."],
-    sub: "My studies, and the technology watch I keep up every day to stay sharp between projects.",
+    sub: "My studies, and my tech watch on how Unity works.",
     ctaEdu: "[ education ↓ ]",
     ctaWatch: "[ tech watch ↓ ]",
     edu: {
@@ -136,60 +136,50 @@ export default {
     },
     watch: {
       cmd: "ls tech-watch/",
-      meta: "3 topics · daily",
+      meta: "Unity · weekly",
       intro:
-        "How I stay current: a short read every morning, filtered down to the three subjects I actually follow, with one note on what each thing changes for my work.",
+        "My tech watch covers one subject I genuinely care about: how Unity works internally. I don't just read the news: I try to understand how things work, then try them myself.",
       sources: "sources/",
-      dailydev: "A feed of developer news I skim every morning.",
-      tldr: "A daily newsletter: the day's key links in five minutes.",
-      method: "method/",
-      steps: [
-        "read — daily.dev + TLDR, ~15 min",
-        "filter — keep only my three topics",
-        "note — one line: what it changes for me",
-        "try — test the best idea on a side project",
-      ],
+      srcUnity: "Announcements and technical articles from the Unity blog: new releases, the move to CoreCLR / modern .NET, DOTS, URP and HDRP rendering.",
+      srcFireship: "Few-minute videos that sum up the latest coding news: new releases, tools and trends.",
+      srcCnx: "Daily embedded news: new boards (Raspberry Pi, ESP32), modules and connected devices.",
+      loop: "main loop (simplified)",
       follow: "what I follow",
       take: "what I take from it",
       topics: {
-        coding: {
-          file: "ways-of-coding.md",
-          title: "Ways of coding",
+        unity: {
+          file: "unity.md",
+          diagram: `Awake → OnEnable → Start        (once)
+          │
+          ▼
+  ┌──▶ FixedUpdate  ×0..n         physics, fixed 0.02 s step
+  │       │
+  │       ▼
+  │    Update                     input + game logic
+  │       │
+  │       ▼
+  │    coroutines · animations
+  │       │
+  │       ▼
+  │    LateUpdate                 camera, follow
+  │       │
+  │       ▼
+  │    render the frame           URP / HDRP
+  │       │
+  └───────┘   one frame ≈ 16 ms (60 fps)`,
+          title: "Unity under the hood",
           summary:
-            "How code gets written is changing fast: AI assistants in the editor, stricter typing, smaller changes that are easy to review.",
+            "What happens inside Unity: the game loop and script execution order, how C# code is compiled and run (Mono, IL2CPP, and soon CoreCLR), memory management, multithreading with DOTS, and the render pipelines.",
           follow: [
-            "clean code & refactoring",
-            "strict TypeScript",
-            "AI-assisted development",
-            "code review practices",
+            "game loop & lifecycle (Awake, Start, Update, FixedUpdate, LateUpdate)",
+            "running C#: Mono, IL2CPP and the move to CoreCLR (modern .NET)",
+            "memory & the garbage collector: avoiding per-frame allocations",
+            "DOTS: ECS, the Job System and the Burst compiler",
+            "rendering: Scriptable Render Pipeline, URP and HDRP",
+            "profiling: Profiler, Frame Debugger and the ~16 ms frame budget",
+            "what's new in Unity 6 and the engine roadmap",
           ],
-          take: "Tools change, the basics don't. Clear names, small functions and tests are what make AI-written code trustworthy.",
-        },
-        iot: {
-          file: "iot.md",
-          title: "IoT & connected devices",
-          summary:
-            "Devices that sense and act on the physical world, and the hubs and protocols that connect them to the rest of the software.",
-          follow: [
-            "Home Assistant & home automation",
-            "MQTT & Matter",
-            "microcontrollers (ESP32)",
-            "IoT security",
-          ],
-          take: "A device has to keep working when the network doesn't. I design for failure and offline first, features second.",
-        },
-        native: {
-          file: "native-apps.md",
-          title: "System apps & heavy clients",
-          summary:
-            "Native software that runs close to the OS: C++ libraries like SDL3 and Qt, lighter cross-platform shells like Tauri, and what it takes to make them fast.",
-          follow: [
-            "modern C++",
-            "SDL3 & Qt",
-            "Tauri & Rust",
-            "memory & performance profiling",
-          ],
-          take: "When you own the whole process, memory, threads and startup time are your problem. A ~16 ms frame budget keeps any interface honest.",
+          take: "Understanding execution order, memory and the ~16 ms frame budget is what separates a smooth game from a stuttering one. The move to CoreCLR will change how C# runs in Unity, and I'm following it closely.",
         },
       },
     },

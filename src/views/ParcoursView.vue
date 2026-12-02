@@ -27,7 +27,36 @@ const facts = computed<FactRow[]>(() => [
 ]);
 
 const blocks = ["b1", "b2", "b3"];
-const topics: WatchTopic[] = ["coding", "iot", "native"];
+const topics: WatchTopic[] = ["unity"];
+
+const sources = [
+  {
+    name: "Unity",
+    text: "parcours.watch.srcUnity",
+    links: [
+      { label: "blog", url: "https://unity.com/blog" },
+      { label: "CoreCLR", url: "https://unity.com/blog/engine-platform/porting-unity-to-coreclr" },
+      { label: "DOTS", url: "https://unity.com/dots" },
+      { label: "ECS", url: "https://unity.com/ecs" },
+      { label: "URP", url: "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@latest" },
+      { label: "HDRP", url: "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@latest" },
+    ],
+  },
+  {
+    name: "CNX Software",
+    text: "parcours.watch.srcCnx",
+    links: [{ label: "cnx-software.com", url: "https://www.cnx-software.com" }],
+  },
+  {
+    name: "Fireship — Code Report",
+    text: "parcours.watch.srcFireship",
+    links: [{ label: "YouTube", url: "https://www.youtube.com/@Fireship" }],
+  },
+];
+
+const cardLinks: Record<WatchTopic, { label: string; url: string }[]> = {
+  unity: sources[0].links,
+};
 </script>
 
 <template>
@@ -123,24 +152,20 @@ const topics: WatchTopic[] = ["coding", "iot", "native"];
           <div class="info-cell">
             <span class="kicker">{{ t("parcours.watch.sources") }}</span>
             <div class="sources">
-              <div class="source">
-                <b>daily.dev</b
-                ><span class="small-text">{{
-                  t("parcours.watch.dailydev")
-                }}</span>
+              <div v-for="src in sources" :key="src.name" class="source">
+                <b>{{ src.name }}</b
+                ><span class="small-text">{{ t(src.text) }}</span>
+                <span class="links">
+                  <a
+                    v-for="link in src.links"
+                    :key="link.url"
+                    :href="link.url"
+                    target="_blank"
+                    rel="noopener"
+                    >{{ link.label }} ↗</a
+                  >
+                </span>
               </div>
-              <div class="source">
-                <b>TLDR Dev</b
-                ><span class="small-text">{{ t("parcours.watch.tldr") }}</span>
-              </div>
-            </div>
-          </div>
-          <div class="info-cell">
-            <span class="kicker">{{ t("parcours.watch.method") }}</span>
-            <div class="steps">
-              <span v-for="(step, i) in list('parcours.watch.steps')" :key="i">
-                <b>{{ String(i + 1).padStart(2, "0") }}</b> {{ step }}
-              </span>
             </div>
           </div>
         </div>
@@ -151,6 +176,7 @@ const topics: WatchTopic[] = ["coding", "iot", "native"];
             :key="topic"
             :topic="topic"
             :index="i + 1"
+            :links="cardLinks[topic]"
           />
         </div>
       </section>
@@ -340,30 +366,25 @@ const topics: WatchTopic[] = ["coding", "iot", "native"];
   color: var(--paper-1);
 }
 .sources {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px 32px;
 }
 .source {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: var(--text-body-sm);
+}
 .source b {
   font-size: var(--text-15);
   font-weight: 400;
   color: var(--paper-0);
-}
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: var(--text-body-sm);
-  color: var(--paper-1);
-}
-.steps b {
-  font-weight: 400;
-  color: var(--amber-400);
 }
 
 .footer-big {
